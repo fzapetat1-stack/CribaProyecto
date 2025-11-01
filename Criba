@@ -1,0 +1,33 @@
+#include <iostream>  // Librería para entrada y salida
+using namespace std;
+int main() {
+    int n;
+    // Pedimos al usuario el número máximo hasta donde buscar primos
+    cout << "Ingrese el numero hasta donde quiere encontrar los primos: ";
+    cin >> n;
+    // Creamos un arreglo de booleanos para marcar si un número es primo
+    bool esPrimo[n+1];
+    // Inicializamos todos los números como primos (true)
+    for(int i = 0; i <= n; i++) {
+        esPrimo[i] = true;
+    }
+    // 0 y 1 no son primos, los marcamos como false
+    esPrimo[0] = esPrimo[1] = false;
+    // Aplicamos la Criba de Eratóstenes
+    for(int i = 2; i*i <= n; i++) {  // Solo hasta la raíz cuadrada de n
+        if(esPrimo[i]) {             // Si el número i sigue siendo primo
+            for(int j = i*i; j <= n; j += i) { // Marcamos sus múltiplos como no primos
+                esPrimo[j] = false;
+            }
+        }
+    }
+    // Mostramos los números primos encontrados
+    cout << "Los numeros primos hasta " << n << " son: ";
+    for(int i = 2; i <= n; i++) {
+        if(esPrimo[i]) {
+            cout << i << " "; // Imprimimos cada primo
+        }
+    }
+    cout << endl; // Salto de línea final
+    return 0; // Fin del programa
+}
